@@ -30,7 +30,6 @@
     overflow-x: hidden;
   }
 
-  /* ── PARTICLES ── */
   #particles {
     position: fixed; inset: 0;
     pointer-events: none;
@@ -51,7 +50,6 @@
     100% { transform: translateY(-10vh) scale(1); opacity: 0; }
   }
 
-  /* ── HERO ── */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -181,7 +179,6 @@
     to   { opacity:1; transform: translateY(0); }
   }
 
-  /* ── VERSE BANNER ── */
   .verse-banner {
     position: relative;
     z-index: 1;
@@ -216,7 +213,6 @@
     text-transform: uppercase;
   }
 
-  /* ── LETTER SECTION ── */
   .letter-section {
     position: relative;
     z-index: 1;
@@ -238,7 +234,6 @@
       inset 0 0 0 1px rgba(212,168,67,.12);
     position: relative;
     overflow: hidden;
-    /* reveal animation */
     opacity: 0;
     transform: translateY(40px);
     transition: opacity .8s ease, transform .8s ease;
@@ -325,7 +320,6 @@
     margin-top: .2rem;
   }
 
-  /* ── BLESSINGS SECTION ── */
   .blessings-section {
     position: relative;
     z-index: 1;
@@ -361,9 +355,7 @@
     padding: 1.8rem 1.3rem;
     box-shadow: 0 4px 20px rgba(107,63,160,.07);
     border-top: 3px solid var(--rose);
-    transition: transform .3s ease, box-shadow .3s ease;
     cursor: pointer;
-    /* reveal */
     opacity: 0;
     transform: translateY(30px);
     transition: opacity .6s ease, transform .6s ease, box-shadow .3s ease;
@@ -379,7 +371,7 @@
   }
   .blessing-card p { font-size: .92rem; line-height: 1.7; color: #5a3a48; }
 
-  /* ── INTERACTIVE PRAYER SECTION ── */
+  
   .prayer-section {
     position: relative;
     z-index: 1;
@@ -387,7 +379,6 @@
     text-align: center;
     background: linear-gradient(135deg, #fff5f8 0%, var(--cream) 100%);
   }
-
   .prayer-box {
     max-width: 600px;
     margin: 0 auto;
@@ -407,7 +398,6 @@
     transform: translate(-50%,-50%);
     pointer-events: none;
   }
-
   .prayer-title {
     font-family: 'Playfair Display', serif;
     font-size: clamp(1.3rem, 3vw, 1.9rem);
@@ -420,7 +410,6 @@
     font-size: .95rem;
     margin-bottom: 1.8rem;
   }
-
   .prayer-text {
     font-size: clamp(.95rem, 1.8vw, 1.12rem);
     line-height: 1.9;
@@ -430,7 +419,6 @@
     min-height: 80px;
     transition: opacity .4s;
   }
-
   .prayer-btn {
     display: inline-flex;
     align-items: center;
@@ -450,7 +438,283 @@
   .prayer-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(122,30,58,.3); }
   .prayer-btn:active { transform: translateY(0); }
 
-  /* ── CONFETTI BUTTON ── */
+  
+  .candle-section {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 1.5rem 5rem;
+    text-align: center;
+    background: linear-gradient(180deg, #130008 0%, #1e0010 50%, #130008 100%);
+    overflow: hidden;
+  }
+  .candle-section .section-title { color: var(--gold-light); }
+  .candle-section .section-sub   { color: rgba(232,160,176,.8); margin-bottom: 0; }
+
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--tw) ease-in-out infinite;
+    animation-delay: var(--td);
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: .2; transform: scale(1); }
+    50%      { opacity: .9; transform: scale(1.4); }
+  }
+
+  
+  .candle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2.5rem auto 1rem;
+    position: relative;
+    width: fit-content;
+    cursor: pointer;
+  }
+
+ 
+  .candle-glow {
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,0,.22) 0%, transparent 70%);
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity .7s;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  .candle-glow.out { opacity: 0; animation: none; }
+  @keyframes glowPulse {
+    0%,100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50%      { transform: translateX(-50%) scale(1.1); opacity: .75; }
+  }
+
+  
+  .flame-wrap {
+    position: relative;
+    width: 44px;
+    height: 64px;
+    z-index: 2;
+  }
+  .flame {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 52px;
+    background: radial-gradient(ellipse at 50% 80%, #fff 0%, #ffe566 18%, #ffaa00 50%, #ff5500 80%, transparent 100%);
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    box-shadow: 0 0 20px 8px rgba(255,160,0,.55), 0 0 50px 20px rgba(255,80,0,.2);
+    animation: flicker 1.6s ease-in-out infinite;
+    transform-origin: bottom center;
+    transition: opacity .35s, transform .35s;
+  }
+  .flame.out {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(2.5) scaleY(.1);
+  }
+  .flame-inner {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 24px;
+    background: radial-gradient(ellipse at 50% 80%, #fff 0%, #fffbe0 60%, transparent 100%);
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    opacity: .9;
+  }
+  @keyframes flicker {
+    0%,100% { transform: translateX(-50%) scaleX(1)   scaleY(1)    rotate(-1deg); }
+    20%      { transform: translateX(-50%) scaleX(.9)  scaleY(1.05) rotate(1.5deg); }
+    40%      { transform: translateX(-50%) scaleX(1.06)scaleY(.96)  rotate(-2deg); }
+    60%      { transform: translateX(-50%) scaleX(.94) scaleY(1.04) rotate(1deg); }
+    80%      { transform: translateX(-50%) scaleX(1.03)scaleY(.98)  rotate(-1.5deg); }
+  }
+
+  
+  .wick {
+    width: 3px; height: 10px;
+    background: linear-gradient(180deg, #888 0%, #3d1a0a 100%);
+    border-radius: 2px 2px 0 0;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  
+  .candle-body {
+    width: 42px;
+    height: clamp(90px, 15vw, 130px);
+    background: linear-gradient(180deg, #fff0f5 0%, #f5c6d8 40%, #e8a0b0 100%);
+    border-radius: 4px 4px 6px 6px;
+    position: relative;
+    box-shadow: inset -5px 0 10px rgba(0,0,0,.1), 0 6px 20px rgba(0,0,0,.35);
+  }
+  .candle-body::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 7px; right: 10px; height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, transparent 100%);
+    border-radius: 4px;
+  }
+  .drip {
+    position: absolute;
+    top: -3px;
+    background: #f5c6d8;
+    border-radius: 0 0 50% 50%;
+  }
+  .drip:nth-child(1) { left: 4px;  width: 8px; height: 16px; }
+  .drip:nth-child(2) { right: 7px; width: 7px; height: 11px; }
+  .drip:nth-child(3) { left: 16px; width: 6px; height: 8px; top: -1px; }
+
+  
+  .wax-pool {
+    width: 54px; height: 9px;
+    background: radial-gradient(ellipse, rgba(255,200,220,.9) 0%, transparent 80%);
+    border-radius: 50%;
+    margin-top: -4px;
+  }
+  .candle-plate {
+    width: 74px; height: 11px;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,.45);
+  }
+
+  
+  .candle-instruction {
+    color: rgba(255,255,255,.55);
+    font-style: italic;
+    font-size: clamp(.85rem, 1.8vw, 1rem);
+    margin-top: .8rem;
+    transition: opacity .5s;
+  }
+
+  
+  .birthday-burst {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 0, 6, 0.88);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s;
+  }
+  .birthday-burst.show {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .burst-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(255,200,0,.7), 0 0 80px rgba(255,100,0,.4);
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 1rem;
+    opacity: 0;
+    transform: scale(.4) translateY(30px);
+    animation: none;
+  }
+  .burst-text.animate {
+    animation: burstIn 1s cubic-bezier(.17,.67,.35,1.3) .2s forwards;
+  }
+  @keyframes burstIn {
+    0%   { opacity: 0; transform: scale(.4) translateY(30px); }
+    60%  { opacity: 1; transform: scale(1.08) translateY(-8px); }
+    80%  { transform: scale(.97) translateY(2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .burst-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255,255,255,.7);
+    margin-top: 1rem;
+    opacity: 0;
+    animation: none;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+  .burst-sub.animate {
+    animation: fadeSlideUp .8s ease .9s forwards;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .burst-hearts {
+    margin-top: 1.5rem;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: .3em;
+    opacity: 0;
+    animation: none;
+  }
+  .burst-hearts.animate {
+    animation: fadeSlideUp .8s ease 1.3s forwards;
+  }
+
+  .burst-close {
+    margin-top: 2rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.25);
+    color: rgba(255,255,255,.5);
+    border-radius: 2px;
+    padding: .6rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border .2s, color .2s;
+    opacity: 0;
+    animation: none;
+  }
+  .burst-close.animate {
+    animation: fadeSlideUp .8s ease 1.8s forwards;
+  }
+  .burst-close:hover { border-color: var(--rose); color: var(--rose); }
+
+ 
+  .relight-btn {
+    display: none;
+    margin-top: 1.4rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.5);
+    border-radius: 2px;
+    padding: .55rem 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: border .2s, color .2s;
+  }
+  .relight-btn:hover { border-color: var(--rose); color: var(--rose); }
+  .relight-btn.show { display: inline-block; }
+
+  
+  #party-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
+    display: none;
+  }
+
+ 
   .confetti-section {
     position: relative;
     z-index: 1;
@@ -475,15 +739,7 @@
     letter-spacing: .04em;
   }
   .confetti-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,168,67,.4); }
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-    display: none;
-  }
 
-  /* ── FOOTER ── */
   .footer {
     position: relative;
     z-index: 1;
@@ -513,7 +769,6 @@
     );
   }
 
-  /* ── RESPONSIVE ── */
   @media (max-width: 480px) {
     .blessings-grid { grid-template-columns: 1fr 1fr; }
     .letter-card::after { background-size: 28px 28px; }
@@ -526,9 +781,17 @@
 <body>
 
 <div id="particles"></div>
-<canvas id="confetti-canvas"></canvas>
+<canvas id="party-canvas"></canvas>
 
-<!-- ── HERO ── -->
+
+<div class="birthday-burst" id="birthday-burst">
+  <div class="burst-text" id="burst-text">Happy 18th Birthday,<br>Chloe! 🎂</div>
+  <div class="burst-sub" id="burst-sub">You are loved, chosen, and wonderfully made! </div>
+  <div class="burst-hearts" id="burst-hearts">🌸 ✨ 💛 ✨ 🌸</div>
+  <button class="burst-close animate" id="burst-close" onclick="closeBurst()">Close ✕</button>
+</div>
+
+
 <section class="hero">
   <p class="badge">✦ A Milestone Celebration ✦</p>
   <div class="age-display">
@@ -545,33 +808,34 @@
   </div>
 </section>
 
-<!-- ── VERSE BANNER ── -->
+
 <div class="verse-banner">
   <p class="verse-text">"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."</p>
   <p class="verse-ref">— Jeremiah 29:11</p>
 </div>
 
-<!-- ── LETTER ── -->
+
 <section class="letter-section">
   <article class="letter-card" id="letter-card">
     <div class="letter-cross">✦ &nbsp; ✦ &nbsp; ✦</div>
     <p class="letter-greeting">Dearest Chloe,</p>
     <div class="letter-body">
       <p>
-        Eighteen years ago, God knit you together with purpose and breathed life into a soul that this world was waiting for. Today, as you step into this new chapter, we celebrate not just the young woman you are — but the daughter of the King that you have always been.
+        Eighteen years ago, God knit you together with purpose and breathed life into a soul that this world was waiting for. Today, as you step into this new chapter, we celebrate not just the young woman you are, but the daughter of the King that you have always been.
       </p>
       <p>
-        Chloe, you are <em>fearfully and wonderfully made</em>. The faith you carry is not a small thing — it is an anchor, a light, and a shield. In a world that often pulls in every direction, you have chosen to stand on the Rock, and that is the most beautiful thing about you.
+        Chloe, you are <em>fearfully and wonderfully made. Always remember that!</em> And the faith you carry is not a small thing — it is an anchor, a light, and a shield. In a world that often pulls in every direction, you have chosen to stand on the Rock, and that is the most beautiful thing about you.
       </p>
       <span class="scripture">"She is clothed with strength and dignity, and she laughs without fear of the future." — Proverbs 31:25</span>
       <p>
-        As you turn eighteen, may you walk with the confidence that comes only from knowing whose you are. May every door that God opens, you walk through boldly. May every door He closes, you trust with peace. May His Word be the lamp to your feet in every dark hallway and the joy in every bright season.
+        As you turn eighteen, may you walk with the confidence that comes only from knowing whose you are. May every door that God opens, you walk through it boldly and may every door He closes, you trust it with peace. May His Word be the lamp to your feet in every dark paths you walk and the joy in every bright season.
       </p>
       <p>
-        The world needs a girl like you — a girl who pray fiercely, love genuinely, and shine unapologetically. You are one of them. Keep your eyes fixed on Jesus, and watch how He makes something breathtaking out of every year of your life.
+        The world needs a girl like you — a girl who pray fiercely, love genuinely, and let your light shine for His glory. And as a children of God, don't hide your faith. Don't tone down your love for Jesus. Don't minimize your gifts or your calling just to fit in. Let your light be visible, boldly and freely — because Jesus Himself said in Matthew 5:16: "Let your light shine before others, that they may see your good deeds and glorify your Father in heaven." 
+        And always keep your eyes fixed on Jesus, and watch how He makes something breathtaking out of every year of your life.
       </p>
       <p>
-        We are so proud of you, Chloe. May your 18th year be overflowing with God's goodness, His grace, and adventures that only He could write. We love you more than words, and He loves you more than we ever could. 🌸
+        We are so proud of you, Chloe. May your 18th year be overflowing with God's goodness, His grace, and adventures that only He could write. We love you more than words, and He loves you more than we ever could. Padayon lang! 🌸
       </p>
     </div>
     <div class="letter-signature">
@@ -581,92 +845,59 @@
   </article>
 </section>
 
-<!-- ── BLESSINGS GRID ── -->
+
 <section class="blessings-section">
   <h2 class="section-title">May these find you all the days of your life</h2>
   <p class="section-sub"> </p>
   <div class="blessings-grid" id="blessings-grid">
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Rooted in Faith</h3>
-      <p>May your relationship with God grow deeper and sweeter with every passing year.</p>
-    </div>
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Joy That Overflows</h3>
-      <p>May the joy of the Lord be your strength in every season you walk through.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Peace That Passes</h3>
-      <p>May God's peace, which surpasses all understanding, guard your heart and mind.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Dreams That Soar</h3>
-      <p>May every dream He has placed in your heart take flight in His perfect time.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Love All Around</h3>
-      <p>May you always feel loved — by God first, and by the beautiful people He has placed in your life.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Strength to Persevere</h3>
-      <p>May God give you the strength to endure every challenge, trusting that He is working all things for your good.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Faith to Trust</h3>
-      <p>May your faith remain steadfast in every season, knowing that God's plans for you are filled with hope and purpose.</p>
-    </div>
-
-    <div class="blessing-card">
-      <span class="icon"></span>
-      <h3>Courage to Stand</h3>
-      <p>May you stand firm in your convictions and shine your light fearlessly wherever God sends you.</p>
-    </div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Rooted in Faith</h3><p>May your relationship with God grow deeper and sweeter with every passing year.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Joy That Overflows</h3><p>May the joy of the Lord be your strength in every season you walk through.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Peace That Passes</h3><p>May God's peace, which surpasses all understanding, guard your heart and mind.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Dreams That Soar</h3><p>May every dream He has placed in your heart take flight in His perfect time.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Love All Around</h3><p>May you always feel loved — by God first, and by the beautiful people He has placed in your life.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Strength to Persevere</h3><p>May God give you the strength to endure every challenge, trusting that He is working all things for your good.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Faith to Trust</h3><p>May your faith remain steadfast in every season, knowing that God's plans for you are filled with hope and purpose.</p></div>
+    <div class="blessing-card"><span class="icon"> </span><h3>Courage to Stand</h3><p>May you stand firm in your convictions and let your light shine fearlessly wherever God sends you.</p></div>
   </div>
 </section>
 
-<!-- ── INTERACTIVE PRAYER ── -->
-<section class="prayer-section">
-  <h2 class="section-title">A Prayer for You</h2>
-  <p class="section-sub"> </p>
-  <div class="prayer-box">
-    <p class="prayer-title">Today's Blessing</p>
-    <p class="prayer-subtitle">A prayer just for Chloe on her 18th birthday</p>
-    <p class="prayer-text" id="prayer-text">
-      "Lord, bless Chloe as she enters this new chapter. May she know Your presence in every room she walks into, and may she never forget that You have called her by name and she is Yours."
-    </p>
-    <button class="prayer-btn" onclick="nextPrayer()">
-       Press here!
-    </button>
+
+<section class="candle-section">
+  <div class="stars" id="stars"></div>
+  <h2 class="section-title">A special candle for Chloe</h2>
+  <p class="section-sub">Tap the flame to blow it out &amp; make a wish! </p>
+
+  <div class="candle-wrapper" id="candle-wrapper" onclick="blowCandle()" title="Tap to blow out!">
+    <div class="candle-glow" id="candle-glow"></div>
+    <div class="flame-wrap">
+      <div class="flame" id="flame">
+        <div class="flame-inner"></div>
+      </div>
+    </div>
+    <div class="wick"></div>
+    <div class="wax-pool"></div>
+    <div class="candle-body">
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+    </div>
+    <div class="candle-plate"></div>
   </div>
+
+  <p class="candle-instruction" id="candle-instruction">Tarunga og huyop ✨</p>
+  <button class="relight-btn" id="relight-btn" onclick="relightCandle()"> Light the candle again</button>
 </section>
 
-<!-- ── CONFETTI ── -->
-<section class="confetti-section">
-  <p style="font-style:italic; color:var(--rose); margin-bottom:1rem; font-size:clamp(.95rem,2vw,1.1rem);">Ready to celebrate? 🎉</p>
-  <button class="confetti-btn" onclick="launchConfetti()"> Celebrate with Chloe!</button>
-</section>
 
 <div class="confetti-strip"></div>
 
-<!-- ── FOOTER ── -->
 <footer class="footer">
-  <strong>Happy 18th Birthday, Chloe! 🎂</strong>
+  <strong>Happy 18th Birthday Chloe! </strong>
   The best is yet to come — God's plans for you are good. Go live them.
 </footer>
 
 <script>
-/* ── PARTICLES ── */
+
 (function() {
   const container = document.getElementById('particles');
   const colors = ['#e8a0b0','#d4a843','#f5dce5','#c2607a','#f0d080'];
@@ -691,21 +922,34 @@
   }
 })();
 
-/* ── SCROLL REVEAL ── */
+
+(function() {
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.classList.add('star');
+    const size = Math.random() * 2.5 + .5;
+    s.style.width  = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * 100 + '%';
+    s.style.setProperty('--tw', (Math.random() * 3 + 2) + 's');
+    s.style.setProperty('--td', (Math.random() * 4) + 's');
+    starsEl.appendChild(s);
+  }
+})();
+
+
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.letter-card, .blessing-card').forEach((el, i) => {
-  if (el.classList.contains('blessing-card')) {
-    el.style.transitionDelay = (i * 0.08) + 's';
-  }
+  if (el.classList.contains('blessing-card')) el.style.transitionDelay = (i * 0.08) + 's';
   observer.observe(el);
 });
 
-/* ── PRAYER ROTATOR ── */
+
 const prayers = [
   '"Lord, bless Chloe as she enters this new chapter. May she know Your presence in every room she walks into, and may she never forget that You have called her by name and she is Yours."',
   '"Father, may Chloe\'s faith be her foundation. When the world feels uncertain, remind her that You are her rock, her fortress, and her deliverer. She is never alone."',
@@ -726,45 +970,176 @@ function nextPrayer() {
   }, 350);
 }
 
-/* ── CONFETTI ── */
-function launchConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
+
+let candleLit = true;
+
+function blowCandle() {
+  if (!candleLit) return;
+  candleLit = false;
+
+  const flame   = document.getElementById('flame');
+  const glow    = document.getElementById('candle-glow');
+  const instr   = document.getElementById('candle-instruction');
+  const relight = document.getElementById('relight-btn');
+  const wrapper = document.getElementById('candle-wrapper');
+
+  flame.classList.add('out');
+  glow.classList.add('out');
+  wrapper.style.cursor = 'default';
+  instr.textContent = ' ';
+  relight.classList.add('show');
+
+  
+  setTimeout(() => {
+    showBirthdayBurst();
+    launchParty();
+  }, 600);
+}
+
+function relightCandle() {
+  candleLit = true;
+  const flame   = document.getElementById('flame');
+  const glow    = document.getElementById('candle-glow');
+  const instr   = document.getElementById('candle-instruction');
+  const relight = document.getElementById('relight-btn');
+  const wrapper = document.getElementById('candle-wrapper');
+
+  flame.classList.remove('out');
+  glow.classList.remove('out');
+  wrapper.style.cursor = 'pointer';
+  instr.textContent = 'Tap the candle flame to blow it out ✨';
+  relight.classList.remove('show');
+}
+
+
+function showBirthdayBurst() {
+  const burst    = document.getElementById('birthday-burst');
+  const text     = document.getElementById('burst-text');
+  const sub      = document.getElementById('burst-sub');
+  const hearts   = document.getElementById('burst-hearts');
+  const closeBtn = document.getElementById('burst-close');
+
+  burst.classList.add('show');
+
+  
+  [text, sub, hearts, closeBtn].forEach(el => {
+    el.classList.remove('animate');
+    void el.offsetWidth; 
+    el.classList.add('animate');
+  });
+}
+
+function closeBurst() {
+  document.getElementById('birthday-burst').classList.remove('show');
+}
+
+
+function launchParty() {
+  const canvas = document.getElementById('party-canvas');
   canvas.style.display = 'block';
-  canvas.width = window.innerWidth;
+  canvas.width  = window.innerWidth;
   canvas.height = window.innerHeight;
   const ctx = canvas.getContext('2d');
-  const colors = ['#e8a0b0','#d4a843','#c2607a','#f0d080','#7a1e3a','#f5dce5','#fff','#6b3fa0'];
-  const pieces = Array.from({length: 180}, () => ({
+
+  const confettiColors = ['#e8a0b0','#d4a843','#c2607a','#f0d080','#7a1e3a','#f5dce5','#ffffff','#6b3fa0','#ff6eb4','#ffe066'];
+  const balloonColors  = ['#e8a0b0','#c2607a','#f0d080','#7a1e3a','#6b3fa0','#ff6eb4'];
+
+  
+  const pieces = Array.from({length: 200}, () => ({
+    type: 'confetti',
     x: Math.random() * canvas.width,
-    y: Math.random() * -canvas.height,
-    w: Math.random() * 12 + 5,
+    y: Math.random() * -canvas.height * .5 - 20,
+    w: Math.random() * 13 + 5,
     h: Math.random() * 7 + 3,
-    color: colors[Math.floor(Math.random() * colors.length)],
+    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
     rot: Math.random() * Math.PI * 2,
-    rotSpeed: (Math.random() - .5) * .15,
-    vx: (Math.random() - .5) * 3,
-    vy: Math.random() * 4 + 2,
+    rotSpeed: (Math.random() - .5) * .18,
+    vx: (Math.random() - .5) * 4,
+    vy: Math.random() * 4 + 1.5,
     opacity: 1
   }));
+
+  
+  const balloons = Array.from({length: 12}, (_, i) => ({
+    type: 'balloon',
+    x: (canvas.width / 13) * (i + 1) + (Math.random() - .5) * 40,
+    y: canvas.height + 80 + Math.random() * 100,
+    r: Math.random() * 22 + 22,
+    color: balloonColors[Math.floor(Math.random() * balloonColors.length)],
+    vy: -(Math.random() * 1.8 + 1.2),
+    vx: (Math.random() - .5) * .8,
+    sway: Math.random() * Math.PI * 2,
+    swaySpeed: Math.random() * .03 + .01,
+    opacity: 1
+  }));
+
   let frame = 0;
+  const totalFrames = 280;
+
+  function drawBalloon(b) {
+    ctx.save();
+    ctx.globalAlpha = b.opacity;
+    // body
+    ctx.beginPath();
+    ctx.ellipse(b.x, b.y, b.r * .78, b.r, 0, 0, Math.PI * 2);
+    ctx.fillStyle = b.color;
+    ctx.fill();
+    // shine
+    ctx.beginPath();
+    ctx.ellipse(b.x - b.r * .22, b.y - b.r * .3, b.r * .22, b.r * .32, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.32)';
+    ctx.fill();
+    // knot
+    ctx.beginPath();
+    ctx.arc(b.x, b.y + b.r + 2, 4, 0, Math.PI * 2);
+    ctx.fillStyle = b.color;
+    ctx.fill();
+    // string
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y + b.r + 6);
+    ctx.quadraticCurveTo(b.x + 10, b.y + b.r + 40, b.x - 5, b.y + b.r + 70);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // confetti
     pieces.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x  += p.vx;
+      p.y  += p.vy;
       p.rot += p.rotSpeed;
-      if (frame > 120) p.opacity -= .008;
+      p.vy += .04; // gravity
+      if (frame > 160) p.opacity -= .01;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.globalAlpha = Math.max(0, p.opacity);
       ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
     });
+
+    // balloons
+    balloons.forEach(b => {
+      b.sway += b.swaySpeed;
+      b.x += Math.sin(b.sway) * .6 + b.vx;
+      b.y += b.vy;
+      if (frame > 180) b.opacity -= .012;
+      drawBalloon(b);
+    });
+
     frame++;
-    if (frame < 220) requestAnimationFrame(draw);
-    else { canvas.style.display = 'none'; ctx.clearRect(0,0,canvas.width,canvas.height); frame=0; }
+    if (frame < totalFrames) {
+      requestAnimationFrame(draw);
+    } else {
+      canvas.style.display = 'none';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      frame = 0;
+    }
   }
   draw();
 }
